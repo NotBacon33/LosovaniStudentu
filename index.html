@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Losování studentů</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Losování studentů</h1>
+            <p>Spravedlivý výběr studentů ke zkoušení</p>
+        </div>
+
+        <div class="header-buttons">
+            <button id="themeButton">☀ Světlý režim</button>
+            <button id="fullscreenButton">⛶ Celá obrazovka</button>
+        </div>
+    </header>
+
+    <main>
+        <aside class="panel">
+            <h2>Správa třídy</h2>
+
+            <label for="classSelect">Aktuální třída</label>
+            <select id="classSelect"></select>
+
+            <div class="input-row">
+                <input id="className" placeholder="Název nové třídy">
+                <button id="addClass">+</button>
+            </div>
+
+            <button id="deleteClass" class="danger">
+                Odstranit třídu
+            </button>
+
+            <hr>
+
+            <h2>Studenti <span id="studentCount">0</span></h2>
+
+            <div class="input-row">
+                <input id="studentName" placeholder="Jméno studenta">
+                <button id="addStudent">+</button>
+            </div>
+
+            <textarea id="bulkStudents"
+                placeholder="Vlož seznam studentů, každého na nový řádek"></textarea>
+
+            <button id="addBulk">Přidat celý seznam</button>
+
+            <label class="file-button">
+                Importovat CSV
+                <input type="file" id="csvInput" accept=".csv">
+            </label>
+
+            <ul id="studentList"></ul>
+        </aside>
+
+        <section class="center">
+            <div class="panel draw-panel">
+
+                <span class="subtitle">NÁHODNÝ VÝBĚR</span>
+
+                <div id="result" aria-live="polite">
+                    Připraveno k losování
+                </div>
+
+                <div id="questionResult"></div>
+
+                <p id="remainingCount">Zbývá 0 studentů</p>
+
+                <button id="drawButton" class="primary">
+                    Vylosovat studenta
+                </button>
+
+                <button id="resetButton">
+                    Resetovat losování
+                </button>
+
+            </div>
+
+            <div class="panel settings">
+                <h2>Nastavení losování</h2>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="excludeDrawn" checked>
+                    Vyřadit již vylosované studenty
+                </label>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="soundEnabled">
+                    Zvukové efekty
+                </label>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="questionEnabled">
+                    Losovat také maturitní otázku
+                </label>
+
+                <label for="questionCount">
+                    Počet maturitních otázek
+                </label>
+
+                <input type="number" id="questionCount"
+                    min="1" max="200" value="25">
+
+                <label for="animationDuration">
+                    Délka animace:
+                    <span id="durationValue">3 s</span>
+                </label>
+
+                <input type="range" id="animationDuration"
+                    min="1" max="8" value="3">
+            </div>
+        </section>
+
+        <aside class="panel">
+            <h2>Historie losování</h2>
+            <p class="muted">Přehled vylosovaných studentů</p>
+
+            <ol id="historyList"></ol>
+        </aside>
+    </main>
+
+    <footer>
+        Losování studentů · Webová aplikace
+        <br>
+        Data jsou automaticky ukládána v prohlížeči.
+    </footer>
+
+</body>
+</html>
